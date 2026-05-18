@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe6ea 0%, #ffb3c1 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 75, 110, 0.2);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: scale(1.02);
+        }
+
+        h1 {
+            color: #ff4b6e;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        /* The Surprise Text (Hidden by default) */
+        #love-text {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #ff1e56;
+            text-shadow: 2px 2px 8px rgba(255, 30, 86, 0.3);
+            display: none;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background-color: #ff4b6e;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 75, 110, 0.4);
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        button:hover {
+            background-color: #ff1e56;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 30, 86, 0.6);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Floating Hearts Styling */
+        .heart {
+            position: absolute;
+            color: #ff4b6e;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 4s linear forwards;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(var(--md-xs-x, 50px)) scale(var(--md-xs-s, 1.5));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="prompt-heading">I have something to tell you...</h1>
+        <div id="love-text">ILOVEYOU MY SOON TO BE MRS. CRUSPE ❤️</div>
+        <button id="love-btn" onclick="revealLove()">Tap Me</button>
+    </div>
+
+    <script>
+        function revealLove() {
+            // Hide the prompt heading and button
+            document.getElementById('prompt-heading').style.display = 'none';
+            document.getElementById('love-btn').style.display = 'none';
+            
+            // Show the ILOVEYOU text
+            const loveText = document.getElementById('love-text');
+            loveText.style.display = 'block';
+
+            // Start creating hearts continuously
+            setInterval(createHeart, 150);
+            
+            // Create a burst of hearts immediately
+            for(let i = 0; i < 20; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Randomize heart icons/styles
+            const heartTypes = ['❤️', '💖', '💝', '💕', '💘'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            // Randomize starting X position across the screen width
+            heart.style.left = Math.random() * 100 + "vw";
+            
+            // Randomize size
+            const size = Math.random() * 1.5 + 0.8;
+            heart.style.transform = `scale(${size})`;
+            
+            // Randomize horizontal drift direction via CSS variable
+            const drift = (Math.random() * 200 - 100) + "px";
+            heart.style.setProperty('--md-xs-x', drift);
+            
+            // Randomize animation speed
+            const duration = Math.random() * 2 + 3; // 3s to 5s
+            heart.style.animationDuration = duration + "s";
+            
+            document.body.appendChild(heart);
+
+            // Remove heart from DOM after animation finishes to keep memory clean
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
